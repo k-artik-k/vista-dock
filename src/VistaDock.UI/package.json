@@ -1,0 +1,14 @@
+{
+  "name": "vistadock-ui",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Windows Vista Aero WebView2 frontend for VistaDock",
+  "scripts": {
+    "build": "tsc --noEmit && node build.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0"
+  }
+}

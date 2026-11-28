@@ -1,0 +1,48 @@
+{
+  "presets": [
+    {
+      "id": "aero-blue",
+      "name": "Classic Aero Blue",
+      "opacity": 0.88,
+      "blur": 22,
+      "tintColor": "#5CA8EE",
+      "borderBrightness": 0.86,
+      "highlightIntensity": 0.88,
+      "shadowIntensity": 0.65,
+      "dockTransparency": 0.86
+    },
+    {
+      "id": "dark-aero",
+      "name": "Dark Aero Glass",
+      "opacity": 0.90,
+      "blur": 24,
+      "tintColor": "#1B2838",
+      "borderBrightness": 0.72,
+      "highlightIntensity": 0.62,
+      "shadowIntensity": 0.78,
+      "dockTransparency": 0.82
+    },
+    {
+      "id": "clear-glass",
+      "name": "Clear Glass",
+      "opacity": 0.72,
+      "blur": 14,
+      "tintColor": "#DCEEFF",
+      "borderBrightness": 0.94,
+      "highlightIntensity": 0.96,
+      "shadowIntensity": 0.50,
+      "dockTransparency": 0.68
+    },
+    {
+      "id": "frosted-glass",
+      "name": "Frosted Glass",
+      "opacity": 0.92,
+      "blur": 32,
+      "tintColor": "#B8D6F0",
+      "borderBrightness": 0.88,
+      "highlightIntensity": 0.74,
+      "shadowIntensity": 0.58,
+      "dockTransparency": 0.88
+    }
+  ]
+}

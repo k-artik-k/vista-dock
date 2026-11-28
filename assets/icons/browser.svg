@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="orbGrad" cx="38%" cy="32%" r="65%">
+      <stop offset="0" stop-color="#BCEBFF"/>
+      <stop offset="0.45" stop-color="#3094E8"/>
+      <stop offset="1" stop-color="#0E3D84"/>
+    </radialGradient>
+    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF099"/>
+      <stop offset="1" stop-color="#E5A21B"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="48" fill="url(#orbGrad)" stroke="#0F356E" stroke-width="3"/>
+  <ellipse cx="64" cy="64" rx="22" ry="47" fill="none" stroke="#BBE7FF" stroke-width="2.5" opacity="0.75"/>
+  <line x1="17" y1="64" x2="111" y2="64" stroke="#BBE7FF" stroke-width="2.5" opacity="0.75"/>
+  <path d="M22 44c26-9 58-9 84 0" fill="none" stroke="#BBE7FF" stroke-width="2.5" opacity="0.65"/>
+  <path d="M22 84c26 9 58 9 84 0" fill="none" stroke="#BBE7FF" stroke-width="2.5" opacity="0.65"/>
+  <ellipse cx="64" cy="64" rx="54" ry="18" transform="rotate(-24 64 64)" fill="none" stroke="url(#ringGrad)" stroke-width="5"/>
+  <ellipse cx="52" cy="36" rx="22" ry="11" fill="#FFFFFF" opacity="0.42"/>
+</svg>

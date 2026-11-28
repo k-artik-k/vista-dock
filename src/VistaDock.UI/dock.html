@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VistaDock</title>
+  <link rel="stylesheet" href="aero-dock.css" />
+</head>
+<body>
+  <div id="dock-stage" class="dock-stage" data-edge="top">
+    <div id="dock-shelf" class="dock-shelf" role="toolbar" aria-label="VistaDock">
+      <div class="aero-specular" aria-hidden="true"></div>
+      <div class="aero-inner-rim" aria-hidden="true"></div>
+      <div id="dock-track" class="dock-track"></div>
+      <div id="dock-drop-indicator" class="dock-drop-indicator" aria-hidden="true"></div>
+    </div>
+    <div id="dock-tooltip" class="dock-tooltip" role="tooltip" aria-hidden="true">
+      <span id="dock-tooltip-text"></span>
+    </div>
+  </div>
+  <script src="dockApp.js"></script>
+</body>
+</html>

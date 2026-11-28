@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="appGlass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#A6DAFF"/>
+      <stop offset="0.48" stop-color="#3E8FE0"/>
+      <stop offset="1" stop-color="#1A5098"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="96" height="96" rx="20" fill="url(#appGlass)" stroke="#143D73" stroke-width="3"/>
+  <rect x="20" y="20" width="88" height="42" rx="16" fill="#FFFFFF" opacity="0.28"/>
+  <polygon points="52,42 86,64 52,86" fill="#F4FAFF" stroke="#184785" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>

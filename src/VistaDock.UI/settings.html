@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dock Settings — VistaDock</title>
+  <link rel="stylesheet" href="aero-settings.css" />
+</head>
+<body>
+  <div class="vista-window">
+    <header class="vista-header">
+      <div class="vista-brand">
+        <div class="vista-orb" aria-hidden="true"></div>
+        <div>
+          <h1>Dock Settings</h1>
+          <p class="vista-subtitle">RocketDock Physics with Windows Vista Aero Glass</p>
+        </div>
+      </div>
+      <div class="vista-header-actions">
+        <button id="btn-reposition" class="aero-btn" type="button">Reposition Dock</button>
+        <button id="btn-export" class="aero-btn" type="button">Export...</button>
+        <button id="btn-import" class="aero-btn" type="button">Import...</button>
+      </div>
+    </header>
+
+    <div id="warning-banner" class="warning-banner hidden"></div>
+
+    <div class="vista-body">
+      <nav class="vista-sidebar" aria-label="Settings Categories">
+        <button class="nav-tab active" data-tab="general" type="button">General</button>
+        <button class="nav-tab" data-tab="icons" type="button">Icons</button>
+        <button class="nav-tab" data-tab="position" type="button">Position</button>
+        <button class="nav-tab" data-tab="style" type="button">Style</button>
+        <button class="nav-tab" data-tab="behavior" type="button">Behavior</button>
+        <button class="nav-tab" data-tab="items" type="button">Items &amp; Sections</button>
+        <button class="nav-tab" data-tab="about" type="button">About</button>
+      </nav>
+
+      <main id="settings-content" class="vista-content"></main>
+    </div>
+
+    <footer class="vista-footer">
+      <span id="config-path-label" class="config-path"></span>
+      <div class="footer-buttons">
+        <button id="btn-reset" class="aero-btn" type="button">Reset Settings</button>
+        <button id="btn-restore-defaults" class="aero-btn" type="button">Restore Defaults</button>
+        <button id="btn-quit" class="aero-btn aero-btn-danger" type="button">Exit VistaDock</button>
+      </div>
+    </footer>
+    <div id="toast" class="toast hidden"></div>
+  </div>
+  <script src="settingsApp.js"></script>
+</body>
+</html>

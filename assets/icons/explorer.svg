@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="folderBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE484"/>
+      <stop offset="1" stop-color="#E5A524"/>
+    </linearGradient>
+    <linearGradient id="folderFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF0A8"/>
+      <stop offset="0.45" stop-color="#FAD04C"/>
+      <stop offset="1" stop-color="#DA8E14"/>
+    </linearGradient>
+    <linearGradient id="blueClip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8FD4FF"/>
+      <stop offset="0.5" stop-color="#358DE4"/>
+      <stop offset="1" stop-color="#1955A6"/>
+    </linearGradient>
+  </defs>
+  <path d="M16 30c0-5 4-9 9-9h27l9 10h42c5 0 9 4 9 9v56c0 5-4 9-9 9H25c-5 0-9-4-9-9V30z" fill="url(#folderBack)" stroke="#9B680F" stroke-width="2.5"/>
+  <rect x="26" y="34" width="76" height="44" rx="4" fill="#FFFFFF" stroke="#B6CBE0" stroke-width="2"/>
+  <path d="M14 48c0-4 3-7 7-7h86c4 0 7 3 7 7l-4 48c0 5-4 9-9 9H27c-5 0-9-4-9-9l-4-48z" fill="url(#folderFront)" stroke="#9C6610" stroke-width="2.5"/>
+  <path d="M18 45h92" stroke="#FFFBE0" stroke-width="2.5" stroke-linecap="round" opacity="0.85"/>
+  <rect x="44" y="64" width="40" height="38" rx="7" fill="url(#blueClip)" stroke="#123C7A" stroke-width="2.5"/>
+  <path d="M48 69h32" stroke="#DDF2FF" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+</svg>

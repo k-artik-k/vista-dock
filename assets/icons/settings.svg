@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="gearSteel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F5FAFF"/>
+      <stop offset="0.48" stop-color="#B9CBE0"/>
+      <stop offset="1" stop-color="#6A839E"/>
+    </linearGradient>
+    <linearGradient id="gearCore" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7FD0FF"/>
+      <stop offset="0.5" stop-color="#2D7FD3"/>
+      <stop offset="1" stop-color="#144480"/>
+    </linearGradient>
+  </defs>
+  <path d="M55 12h18l3 14c4 1 8 3 12 5l12-8 13 13-8 12c2 4 4 8 5 12l14 3v18l-14 3c-1 4-3 8-5 12l8 12-13 13-12-8c-4 2-8 4-12 5l-3 14H55l-3-14c-4-1-8-3-12-5l-12 8-13-13 8-12c-2-4-4-8-5-12l-14-3V55l14-3c1-4 3-8 5-12l-8-12 13-13 12 8c4-2 8-4 12-5l3-14z" fill="url(#gearSteel)" stroke="#3D526B" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="64" cy="64" r="24" fill="url(#gearCore)" stroke="#153B6B" stroke-width="3"/>
+  <circle cx="64" cy="64" r="11" fill="#E6F4FF" stroke="#1F5696" stroke-width="2.5"/>
+  <path d="M46 53c5-9 18-13 29-9" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+</svg>

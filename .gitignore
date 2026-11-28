@@ -1,0 +1,8 @@
+bin/
+obj/
+publish/
+release/
+src/VistaDock.UI/node_modules/
+src/VistaDock.UI/dist/
+.vs/
+*.user

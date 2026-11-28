@@ -1,0 +1,127 @@
+{
+  "version": 4,
+  "general": {
+    "startWithWindows": false,
+    "showTrayIcon": true,
+    "language": "en-US",
+    "respectReducedMotion": true
+  },
+  "appearance": {
+    "theme": "aero-blue",
+    "opacity": 0.88,
+    "blur": 22,
+    "tintColor": "#5CA8EE",
+    "borderBrightness": 0.86,
+    "highlightIntensity": 0.88,
+    "shadowIntensity": 0.65,
+    "dockTransparency": 0.78,
+    "reflection": true,
+    "reflectionOpacity": 0.24,
+    "shadows": true,
+    "useNativeDwmBlur": false,
+    "dockPadding": 7,
+    "cornerRadius": 9,
+    "shelfHeight": 0,
+    "shelfWidth": 0,
+    "separatorSpacing": 8,
+    "showSectionLabels": false,
+    "labelStyle": "rocketdock"
+  },
+  "behaviour": {
+    "magnificationEnabled": true,
+    "zoomStyle": "bubble",
+    "magnification": 1.75,
+    "magnificationRadius": 132,
+    "curveIntensity": 1.35,
+    "animationSmoothing": 0.45,
+    "neighborInfluence": 1.0,
+    "maxDockExpansion": 1.9,
+    "animationsEnabled": true,
+    "animationSpeed": 1.0,
+    "hoverLiftEnabled": true,
+    "hoverLiftPx": 6,
+    "clickBounceEnabled": true,
+    "launchBounceEnabled": true,
+    "launchBounceTimeoutMs": 2200,
+    "tooltipsEnabled": true,
+    "runningIndicatorStyle": "glow",
+    "autoHide": false,
+    "autoHideMode": "always-visible",
+    "autoHideDelayMs": 450,
+    "hideOnFullscreen": true,
+    "dragOffToRemove": true,
+    "lockIcons": false
+  },
+  "dock": {
+    "position": "top",
+    "alignment": "center",
+    "iconSize": 48,
+    "offset": 0,
+    "edgeSpacing": 6,
+    "taskbarClearance": 8,
+    "monitorDeviceName": "",
+    "multiMonitorMode": "single",
+    "monitors": [],
+    "showDragHandle": false
+  },
+  "sections": [
+    {
+      "id": "default-apps",
+      "name": "Default Apps",
+      "visible": true,
+      "separatorBefore": false,
+      "collapsible": true,
+      "collapsed": false,
+      "items": [
+        {
+          "id": "default-explorer",
+          "type": "system",
+          "name": "File Explorer",
+          "target": "explorer.exe",
+          "iconPath": "builtin:explorer",
+          "resolvedExecutablePath": "explorer.exe"
+        },
+        {
+          "id": "default-settings",
+          "type": "system",
+          "name": "Settings",
+          "target": "ms-settings:",
+          "iconPath": "builtin:settings",
+          "resolvedExecutablePath": "SystemSettings.exe"
+        },
+        {
+          "id": "default-recycle-bin",
+          "type": "system",
+          "name": "Recycle Bin",
+          "target": "shell:RecycleBinFolder",
+          "iconPath": "builtin:recycle-bin"
+        },
+        {
+          "id": "default-browser",
+          "type": "app",
+          "name": "Web Browser",
+          "target": "browser:default",
+          "iconPath": "builtin:browser"
+        }
+      ]
+    },
+    {
+      "id": "apps",
+      "name": "Apps",
+      "visible": true,
+      "separatorBefore": true,
+      "collapsible": true,
+      "collapsed": false,
+      "items": []
+    },
+    {
+      "id": "files",
+      "name": "Files",
+      "visible": true,
+      "separatorBefore": true,
+      "collapsible": true,
+      "collapsed": false,
+      "items": []
+    }
+  ]
+}

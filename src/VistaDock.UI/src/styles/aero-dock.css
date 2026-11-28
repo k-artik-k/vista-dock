@@ -1,0 +1,480 @@
+:root {
+  --icon-size: 48px;
+  --dock-opacity: 0.88;
+  --dock-radius: 9px;
+  --dock-padding: 7px;
+  --sep-spacing: 8px;
+  --reflection-opacity: 0.22;
+  --glass-top: rgba(176, 218, 252, 0.42);
+  --glass-mid: rgba(92, 168, 238, 0.22);
+  --glass-bottom: rgba(24, 66, 120, 0.44);
+  --glass-border-outer: rgba(18, 46, 82, 0.80);
+  --glass-border-inner: rgba(244, 251, 255, 0.86);
+  --glass-sheen-alpha: 0.50;
+  --glass-shadow-alpha: 0.44;
+  --glass-blur-px: 0px;
+}
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+.dock-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.dock-shelf {
+  position: absolute;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--dock-radius);
+  opacity: var(--dock-opacity);
+  background: linear-gradient(
+    180deg,
+    var(--glass-top) 0%,
+    var(--glass-mid) 48%,
+    var(--glass-bottom) 100%
+  );
+  backdrop-filter: blur(var(--glass-blur-px)) saturate(140%);
+  border: 1px solid var(--glass-border-outer);
+  box-shadow:
+    inset 0 1px 0 var(--glass-border-inner),
+    inset 1px 0 0 rgba(255, 255, 255, 0.34),
+    inset -1px 0 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(12, 30, 56, 0.44),
+    0 7px 20px rgba(0, 0, 0, var(--glass-shadow-alpha)),
+    0 1px 4px rgba(0, 0, 0, calc(var(--glass-shadow-alpha) * 0.65));
+  transition: transform 210ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+}
+
+/* Smooth RocketDock screen-edge slide when auto-hidden */
+.dock-stage[data-edge="top"].is-auto-hidden .dock-shelf {
+  transform: translate3d(0, -120%, 0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dock-stage[data-edge="bottom"].is-auto-hidden .dock-shelf {
+  transform: translate3d(0, 120%, 0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dock-stage[data-edge="left"].is-auto-hidden .dock-shelf {
+  transform: translate3d(-120%, 0, 0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dock-stage[data-edge="right"].is-auto-hidden .dock-shelf {
+  transform: translate3d(120%, 0, 0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dock-stage.is-vertical .dock-shelf {
+  background: linear-gradient(
+    90deg,
+    var(--glass-top) 0%,
+    var(--glass-mid) 48%,
+    var(--glass-bottom) 100%
+  );
+}
+
+.dock-stage.reposition-active .dock-shelf {
+  outline: 2px dashed rgba(170, 224, 255, 0.92);
+  outline-offset: 2px;
+}
+
+/* Signature Windows Vista Aero upper glass specular sheen */
+.aero-specular {
+  position: absolute;
+  inset: 1px;
+  border-radius: calc(var(--dock-radius) - 1px);
+  pointer-events: none;
+  background: linear-gradient(
+    177deg,
+    rgba(255, 255, 255, var(--glass-sheen-alpha)) 0%,
+    rgba(255, 255, 255, calc(var(--glass-sheen-alpha) * 0.36)) 44%,
+    rgba(255, 255, 255, 0) 46%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+}
+
+.dock-stage.is-vertical .aero-specular {
+  background: linear-gradient(
+    93deg,
+    rgba(255, 255, 255, var(--glass-sheen-alpha)) 0%,
+    rgba(255, 255, 255, calc(var(--glass-sheen-alpha) * 0.34)) 44%,
+    rgba(255, 255, 255, 0) 46%
+  );
+}
+
+.aero-inner-rim {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--dock-radius);
+  pointer-events: none;
+  box-shadow: inset 0 0 10px rgba(215, 238, 255, 0.18);
+}
+
+.dock-track {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dock-stage.is-vertical .dock-track {
+  flex-direction: column;
+}
+
+.dock-drag-handle {
+  width: 14px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+}
+
+.dock-drag-handle span {
+  width: 4px;
+  height: 18px;
+  border-left: 1px dotted rgba(255, 255, 255, 0.85);
+  border-right: 1px dotted rgba(255, 255, 255, 0.85);
+}
+
+.dock-stage.is-vertical .dock-drag-handle {
+  width: 36px;
+  height: 14px;
+}
+
+.dock-stage.is-vertical .dock-drag-handle span {
+  width: 18px;
+  height: 4px;
+  border-left: none;
+  border-right: none;
+  border-top: 1px dotted rgba(255, 255, 255, 0.85);
+  border-bottom: 1px dotted rgba(255, 255, 255, 0.85);
+}
+
+.dock-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.dock-section-label {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.36), rgba(168, 212, 252, 0.22));
+  color: #102a4a;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 2px 7px 3px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.dock-section-items {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.dock-stage.is-vertical .dock-section-items {
+  flex-direction: column;
+}
+
+.dock-empty-slot {
+  width: calc(var(--icon-size) * 0.8);
+  height: calc(var(--icon-size) * 0.8);
+  border-radius: 10px;
+  border: 1px dashed rgba(235, 246, 255, 0.45);
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(242, 249, 255, 0.86);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* Classic RocketDock etched Vista glass separator */
+.dock-separator {
+  width: 2px;
+  height: calc(var(--icon-size) * 0.84);
+  margin: 0 calc(var(--sep-spacing) * 0.4);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(16, 40, 74, 0.56) 20%,
+    rgba(255, 255, 255, 0.70) 50%,
+    rgba(16, 40, 74, 0.56) 80%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  border-radius: 1px;
+  flex-shrink: 0;
+}
+
+.dock-stage.is-vertical .dock-separator {
+  width: calc(var(--icon-size) * 0.84);
+  height: 2px;
+  margin: calc(var(--sep-spacing) * 0.4) 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(16, 40, 74, 0.56) 20%,
+    rgba(255, 255, 255, 0.70) 50%,
+    rgba(16, 40, 74, 0.56) 80%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+.dock-item {
+  position: relative;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.dock-item.is-dragging {
+  opacity: 0.86;
+  z-index: 25;
+}
+
+.dock-item.is-poof-ready {
+  opacity: 0.50;
+  filter: grayscale(0.35);
+}
+
+.dock-icon-wrap {
+  position: relative;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+  transform-origin: center center;
+}
+
+.dock-icon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.40));
+  pointer-events: none;
+}
+
+.dock-icon-reflection {
+  position: absolute;
+  left: 0;
+  top: calc(100% - 2px);
+  width: 100%;
+  height: 36%;
+  object-fit: contain;
+  transform: scaleY(-1);
+  pointer-events: none;
+  opacity: var(--reflection-opacity);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, var(--reflection-opacity)), rgba(0, 0, 0, 0) 80%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, var(--reflection-opacity)), rgba(0, 0, 0, 0) 80%);
+  transition: opacity 120ms ease;
+}
+
+.dock-stage[data-edge="top"] .dock-icon-reflection {
+  top: calc(100% - 4px);
+  height: 24%;
+}
+
+.dock-stage.is-vertical .dock-icon-reflection {
+  display: none;
+}
+
+/* Running application indicator styles */
+.dock-running-indicator {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+.dock-stage.is-horizontal .dock-running-indicator {
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.dock-stage[data-edge="top"] .dock-running-indicator {
+  top: -4px;
+  bottom: auto;
+}
+
+.dock-stage.is-vertical .dock-running-indicator {
+  left: -4px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.dock-stage[data-edge="right"] .dock-running-indicator {
+  right: -4px;
+  left: auto;
+}
+
+.dock-item.is-running .dock-running-indicator {
+  opacity: 1;
+}
+
+.dock-stage[data-indicator-style="glow"] .dock-running-indicator {
+  width: 14px;
+  height: 4px;
+  border-radius: 4px;
+  background: radial-gradient(circle, #ffffff 20%, #7ad4ff 70%, rgba(80, 175, 255, 0) 100%);
+  box-shadow: 0 0 8px rgba(128, 214, 255, 0.95);
+}
+
+.dock-stage[data-indicator-style="dot"] .dock-running-indicator {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #eff9ff;
+  box-shadow: 0 0 6px #6bc4ff;
+}
+
+.dock-stage[data-indicator-style="underline"] .dock-running-indicator {
+  width: 24px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(218, 243, 255, 0.92);
+  box-shadow: 0 0 5px rgba(110, 198, 255, 0.85);
+}
+
+.dock-stage[data-indicator-style="classic"] .dock-running-indicator {
+  width: 7px;
+  height: 4px;
+  border-radius: 1px;
+  background: #f5fbff;
+  border: 1px solid #26609b;
+}
+
+/* Drop insertion beam */
+.dock-drop-indicator {
+  position: absolute;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #ffffff, #63c3ff);
+  box-shadow: 0 0 8px rgba(130, 214, 255, 0.95);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 10;
+  transition: opacity 100ms ease;
+}
+
+.dock-drop-indicator.visible {
+  opacity: 1;
+}
+
+/* RocketDock classic shadowed floating label (default) + Vista Aero Pill option */
+.dock-tooltip {
+  position: fixed;
+  z-index: 30;
+  pointer-events: none;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #ffffff;
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.95),
+    0 0 6px rgba(0, 0, 0, 0.88),
+    0 0 12px rgba(0, 0, 0, 0.72);
+  padding: 2px 6px;
+  opacity: 0;
+  transform: translateY(3px);
+  transition: opacity 110ms ease, transform 120ms ease;
+}
+
+.dock-stage[data-label-style="aero-pill"] .dock-tooltip {
+  padding: 4px 11px 5px;
+  border-radius: 6px;
+  color: #132338;
+  font-size: 12px;
+  font-weight: 600;
+  text-shadow: none;
+  background: linear-gradient(180deg, rgba(250, 253, 255, 0.96) 0%, rgba(220, 235, 250, 0.95) 100%);
+  border: 1px solid rgba(90, 126, 166, 0.88);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 4px 12px rgba(8, 22, 42, 0.32);
+}
+
+.dock-tooltip.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RocketDock Poof smoke animation */
+@keyframes rocketPoof {
+  0% { transform: scale(0.4); opacity: 0.95; }
+  55% { transform: scale(1.25); opacity: 0.82; }
+  100% { transform: scale(1.85); opacity: 0; }
+}
+
+.rocket-poof {
+  position: fixed;
+  pointer-events: none;
+  z-index: 40;
+  animation: rocketPoof 420ms ease-out forwards;
+}
+
+/* Subtle Desktop Icon Animations */
+@keyframes vistaClickBounce {
+  0% { filter: brightness(0.92); }
+  45% { filter: brightness(1.12); margin-top: -4px; }
+  100% { filter: brightness(1); margin-top: 0; }
+}
+
+@keyframes vistaLaunchBounce {
+  0%, 100% { margin-top: 0; }
+  50% { margin-top: -7px; }
+}
+
+.anim-click-bounce {
+  animation: vistaClickBounce 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.anim-launch-bounce {
+  animation: vistaLaunchBounce 520ms ease-in-out infinite;
+}
+
+.dock-stage.reduced-motion * {
+  animation: none !important;
+  transition: none !important;
+}

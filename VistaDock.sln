@@ -1,0 +1,67 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{9B1A0D01-1111-4E5A-9000-000000000001}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VistaDock.Core", "src\VistaDock.Core\VistaDock.Core.csproj", "{9B1A0D01-1111-4E5A-9000-000000000002}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VistaDock.Host", "src\VistaDock.Host\VistaDock.Host.csproj", "{9B1A0D01-1111-4E5A-9000-000000000003}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{9B1A0D01-1111-4E5A-9000-000000000004}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VistaDock.Core.Tests", "tests\VistaDock.Core.Tests\VistaDock.Core.Tests.csproj", "{9B1A0D01-1111-4E5A-9000-000000000005}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VistaDock.IntegrationTests", "tests\VistaDock.IntegrationTests\VistaDock.IntegrationTests.csproj", "{9B1A0D01-1111-4E5A-9000-000000000006}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|x64 = Debug|x64
+		Release|Any CPU = Release|Any CPU
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9B1A0D01-1111-4E5A-9000-000000000002}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9B1A0D01-1111-4E5A-9000-000000000002}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9B1A0D01-1111-4E5A-9000-000000000002}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{9B1A0D01-1111-4E5A-9000-000000000002}.Debug|x64.Build.0 = Debug|Any CPU
+		{9B1A0D01-1111-4E5A-9000-000000000002}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9B1A0D01-1111-4E5A-9000-000000000002}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9B1A0D01-1111-4E5A-9000-000000000002}.Release|x64.ActiveCfg = Release|Any CPU
+		{9B1A0D01-1111-4E5A-9000-000000000002}.Release|x64.Build.0 = Release|Any CPU
+		{9B1A0D01-1111-4E5A-9000-000000000003}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9B1A0D01-1111-4E5A-9000-000000000003}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9B1A0D01-1111-4E5A-9000-000000000003}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{9B1A0D01-1111-4E5A-9000-000000000003}.Debug|x64.Build.0 = Debug|Any CPU
+		{9B1A0D01-1111-4E5A-9000-000000000003}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9B1A0D01-1111-4E5A-9000-000000000003}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9B1A0D01-1111-4E5A-9000-000000000003}.Release|x64.ActiveCfg = Release|Any CPU
+		{9B1A0D01-1111-4E5A-9000-000000000003}.Release|x64.Build.0 = Release|Any CPU
+		{9B1A0D01-1111-4E5A-9000-000000000005}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9B1A0D01-1111-4E5A-9000-000000000005}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9B1A0D01-1111-4E5A-9000-000000000005}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{9B1A0D01-1111-4E5A-9000-000000000005}.Debug|x64.Build.0 = Debug|Any CPU
+		{9B1A0D01-1111-4E5A-9000-000000000005}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9B1A0D01-1111-4E5A-9000-000000000005}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9B1A0D01-1111-4E5A-9000-000000000005}.Release|x64.ActiveCfg = Release|Any CPU
+		{9B1A0D01-1111-4E5A-9000-000000000005}.Release|x64.Build.0 = Release|Any CPU
+		{9B1A0D01-1111-4E5A-9000-000000000006}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9B1A0D01-1111-4E5A-9000-000000000006}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9B1A0D01-1111-4E5A-9000-000000000006}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{9B1A0D01-1111-4E5A-9000-000000000006}.Debug|x64.Build.0 = Debug|Any CPU
+		{9B1A0D01-1111-4E5A-9000-000000000006}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9B1A0D01-1111-4E5A-9000-000000000006}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9B1A0D01-1111-4E5A-9000-000000000006}.Release|x64.ActiveCfg = Release|Any CPU
+		{9B1A0D01-1111-4E5A-9000-000000000006}.Release|x64.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{9B1A0D01-1111-4E5A-9000-000000000002} = {9B1A0D01-1111-4E5A-9000-000000000001}
+		{9B1A0D01-1111-4E5A-9000-000000000003} = {9B1A0D01-1111-4E5A-9000-000000000001}
+		{9B1A0D01-1111-4E5A-9000-000000000005} = {9B1A0D01-1111-4E5A-9000-000000000004}
+		{9B1A0D01-1111-4E5A-9000-000000000006} = {9B1A0D01-1111-4E5A-9000-000000000004}
+	EndGlobalSection
+EndGlobal
